@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmaTrack - Connexion</title>
+    <style>
+        /* Styles CSS à ajouter ici ou dans un fichier séparé */
+    </style>
+</head>
+<body>
+    <!-- Header avec logo à gauche -->
+    <header class="header">
+        <a href="#" class="logo">
+            <div class="logo-icon">⚕️</div>
+            <span>PharmaTrack</span>
+        </a>
+        <nav class="nav-links">
+            <a href="#">Accueil</a>
+            <a href="#">Médicaments</a>
+            <a href="#">À propos</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Conteneur du formulaire -->
+    <div class="container">
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="formContainer">
+            <div class="form-logo">Connexion</div>
+            <h1>Bienvenue sur PharmaTrack</h1>
+            
+            <!-- Message d'erreur général -->
+            <div *ngIf="errorMessage" class="error-message">
+                {{ errorMessage }}
+            </div>
+            
+            <label>Nom d'utilisateur:
+                <input 
+                    type="text" 
+                    formControlName="username" 
+                    placeholder="Entrez votre nom d'utilisateur" 
+                    [class.error]="loginForm.get('username')?.invalid && loginForm.get('username')?.touched" />
+                <div *ngIf="loginForm.get('username')?.invalid && loginForm.get('username')?.touched" 
+                     class="validation-error">
+                    Le nom d'utilisateur est requis
+                </div>
+            </label>
+            
+            <label>Mot de passe:
+                <input 
+                    type="password" 
+                    formControlName="password" 
+                    placeholder="Entrez votre mot de passe" 
+                    [class.error]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched" />
+                <div *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched" 
+                     class="validation-error">
+                    Le mot de passe est requis
+                </div>
+            </label>
+            
+            <!-- <label>Email:
+                <input
+                    type="email" 
+                    formControlName="email" 
+                    placeholder="Entrez votre adresse email" 
+                    [class.error]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched" />
+                <div *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched" 
+                     class="validation-error">
+                    <span *ngIf="loginForm.get('email')?.errors?.['required']">L'email est requis</span>
+                    <span *ngIf="loginForm.get('email')?.errors?.['email']">Veuillez entrer un email valide</span>
+                </div>
+            </label> -->
+            
+            <a class="form-link" routerLink="/register">Vous n'avez pas de compte ?</a>
+            
+            <button type="submit" [disabled]="isLoading">
+                <span *ngIf="!isLoading">Connexion</span>
+                <span *ngIf="isLoading">Connexion en cours...</span>
+            </button>
+        </form>
+    </div>
+</body>
+</html>

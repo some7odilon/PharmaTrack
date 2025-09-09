@@ -1,0 +1,200 @@
+
+
+<div class="dashboard-container">
+    <!-- En-tête du dashboard -->
+    <div class="dashboard-header">
+      <h1>Tableau de Bord PharmaTrack</h1>
+      <div class="header-actions">
+        <div class="period-selector">
+          <button 
+            [class.active]="selectedPeriod === 'day'" 
+            (click)="onSelectPeriod('day')">
+            Aujourd'hui
+          </button>
+          <button 
+            [class.active]="selectedPeriod === 'week'" 
+            (click)="onSelectPeriod('week')">
+            Semaine
+          </button>
+          <button 
+            [class.active]="selectedPeriod === 'month'" 
+            (click)="onSelectPeriod('month')">
+            Mois
+          </button>
+        </div>
+        <button (click)="refreshData()" [disabled]="isLoading" class="refresh-btn">
+          {{ isLoading ? '🔄 Chargement...' : '🔄 Actualiser' }}
+        </button>
+      </div>
+    </div>
+  
+    <!-- Indicateur de chargement -->
+    <div *ngIf="isLoading" class="loading-overlay">
+      <div class="spinner"></div>
+      <p>Chargement des données...</p>
+    </div>
+  
+    <!-- Cartes de statistiques -->
+    <div class="stats-grid">
+      <div class="stat-card revenue">
+        <div class="stat-icon">💰</div>
+        <div class="stat-content">
+          <h3>Chiffre d'Affaires</h3>
+          <p class="stat-value">{{ totalRevenue | currency:'XOF':'symbol':'1.0-0' }}</p>
+          <span class="stat-label">Total</span>
+        </div>
+      </div>
+  
+      <div class="stat-card sales">
+        <div class="stat-icon">📦</div>
+        <div class="stat-content">
+          <h3>Ventes</h3>
+          <p class="stat-value">{{ totalSalesCount }}</p>
+          <span class="stat-label">Transactions</span>
+        </div>
+      </div>
+  
+      <div class="stat-card products">
+        <div class="stat-icon">💊</div>
+        <div class="stat-content">
+          <h3>Médicaments</h3>
+          <p class="stat-value">{{ totalMedicinesCount }}</p>
+          <span class="stat-label">En stock</span>
+        </div>
+      </div>
+  
+      <div class="stat-card warning">
+        <div class="stat-icon">⚠️</div>
+        <div class="stat-content">
+          <h3>Rupture de Stock</h3>
+          <p class="stat-value">{{ lowStockCount }}</p>
+          <span class="stat-label">À réapprovisionner</span>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Graphiques et visualisations -->
+    <div class="charts-section">
+      <!-- Graphique des ventes par catégorie -->
+      <div class="chart-card">
+        <h3>📊 Ventes par Catégorie</h3>
+        <ngx-charts-bar-vertical
+          [view]="view"
+          [scheme]="colorScheme"
+          [results]="salesByCategory"
+          [gradient]="gradient"
+          [xAxis]="showXAxis"
+          [yAxis]="showYAxis"
+          [legend]="showLegend"
+          [showXAxisLabel]="showXAxisLabel"
+          [showYAxisLabel]="showYAxisLabel"
+          [xAxisLabel]="xAxisLabel"
+          [yAxisLabel]="yAxisLabel">
+        </ngx-charts-bar-vertical>
+      </div>
+  
+      <!-- Graphique des revenus par jour -->
+      <div class="chart-card">
+        <h3>📈 Revenus des 7 derniers jours</h3>
+        <ngx-charts-line-chart
+          [view]="view"
+          [scheme]="colorScheme"
+          [results]="[{'name': 'Revenus', 'series': revenueByDay}]"
+          [gradient]="gradient"
+          [xAxis]="showXAxis"
+          [yAxis]="showYAxis"
+          [legend]="showLegend"
+          [showXAxisLabel]="showXAxisLabel"
+          [showYAxisLabel]="showYAxisLabel"
+          xAxisLabel="Jour"
+          yAxisLabel="Revenus (XOF)">
+        </ngx-charts-line-chart>
+      </div>
+  
+      <!-- État des stocks -->
+      <div class="chart-card">
+        <h3>📦 État des Stocks</h3>
+        <ngx-charts-pie-chart
+          [view]="[400, 300]"
+          [scheme]="colorScheme"
+          [results]="stockStatus"
+          [legend]="true"
+          [labels]="true">
+        </ngx-charts-pie-chart>
+      </div>
+    </div>
+  
+    <!-- Données détaillées -->
+    <div class="details-section">
+      <!-- Médicaments en rupture de stock -->
+      <div class="detail-card">
+        <div class="detail-header">
+          <h3>⚠️ Médicaments en Rupture Imminente</h3>
+          <span class="badge danger">{{ ruptureStocke }}</span>
+        </div>
+        <div *ngIf="lowStockMedicine.length === 0" class="empty-state">
+          <p>Aucun médicament en rupture imminente</p>
+        </div>
+        <div *ngFor="let medicine of lowStockMedicine" class="medicine-item warning">
+          <div class="medicine-info">
+            <span class="medicine-name">{{ medicine.name }}</span>
+            <span class="medicine-category">{{ medicine.category }}</span>
+          </div>
+          <div class="medicine-stock">
+            <span class="stock-quantity">{{ medicine.quantityInStock }}</span>
+            <span class="stock-label">unités restantes</span>
+          </div>
+        </div>
+      </div>
+  
+      <!-- Dernières ventes -->
+      <div class="detail-card">
+        <div class="detail-header">
+          <h3>🛒 Dernières Ventes</h3>
+          <span class="badge">{{ RecentSale.length }}</span>
+        </div>
+        <div *ngIf="RecentSale.length === 0" class="empty-state">
+          <p>Aucune vente enregistrée</p>
+        </div>
+        <div *ngFor="let sale of RecentSale" class="sale-item">
+          <div class="sale-info">
+            <span class="sale-medicine">{{ sale.medicineName }}</span>
+            <span class="sale-date">{{ sale.date | date:'short' }}</span>
+          </div>
+          <div class="sale-details">
+            <span class="sale-quantity">{{ sale.quantitySold }} unités</span>
+            <span class="sale-amount">{{ sale.totalAmount | currency:'XOF':'symbol':'1.0-0' }}</span>
+          </div>
+        </div>
+      </div>
+  
+      <!-- Statistiques détaillées -->
+      <div class="detail-card">
+        <div class="detail-header">
+          <h3>📋 Statistiques Détaillées</h3>
+        </div>
+        <div class="stats-details">
+          <div class="stat-detail">
+            <span class="stat-label">Médicaments total:</span>
+            <span class="stat-value">{{ TotalMedecinesCount }}</span>
+          </div>
+          <div class="stat-detail">
+            <span class="stat-label">En rupture de stock:</span>
+            <span class="stat-value danger">{{ ruptureStocke }}</span>
+          </div>
+          <div class="stat-detail">
+            <span class="stat-label">Expirés:</span>
+            <span class="stat-value danger">{{ MedicineExpire }}</span>
+          </div>
+          <div class="stat-detail">
+            <span class="stat-label">Ventes totales:</span>
+            <span class="stat-value">{{ NombreTotalVente }}</span>
+          </div>
+          <div class="stat-detail">
+            <span class="stat-label">CA moyen/vente:</span>
+            <span class="stat-value">{{ NombreTotalVente > 0 ? (RevenueTotal / NombreTotalVente | currency:'XOF':'symbol':'1.0-0') : '0' }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

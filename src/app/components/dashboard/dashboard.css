@@ -1,0 +1,355 @@
+
+
+.dashboard-container {
+    padding: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  
+  .dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  
+  .dashboard-header h1 {
+    color: #2c3e50;
+    margin: 0;
+    font-size: 28px;
+  }
+  
+  .header-actions {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+  }
+  
+  .period-selector {
+    display: flex;
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 4px;
+  }
+  
+  .period-selector button {
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+  
+  .period-selector button.active {
+    background: white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  
+  .refresh-btn {
+    background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .refresh-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+  
+  /* Cartes de statistiques */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+  }
+  
+  .stat-card {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: transform 0.3s ease;
+  }
+  
+  .stat-card:hover {
+    transform: translateY(-2px);
+  }
+  
+  .stat-card.warning {
+    border-left: 4px solid #ff9966;
+  }
+  
+  .stat-icon {
+    font-size: 32px;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    border-radius: 12px;
+    color: white;
+  }
+  
+  .stat-content h3 {
+    margin: 0 0 5px 0;
+    color: #34495e;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  
+  .stat-value {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+    color: #2c3e50;
+  }
+  
+  .stat-label {
+    color: #7f8c8d;
+    font-size: 14px;
+  }
+  
+  /* Section des graphiques */
+  .charts-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+  }
+  
+  .chart-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+  
+  .chart-card h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #2c3e50;
+    font-size: 18px;
+  }
+  
+  /* Section des détails */
+  .details-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 20px;
+  }
+  
+  .detail-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+  
+  .detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #f1f2f6;
+  }
+  
+  .detail-header h3 {
+    margin: 0;
+    color: #2c3e50;
+    font-size: 18px;
+  }
+  
+  .badge {
+    background: #f1f2f6;
+    color: #2c3e50;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  
+  .badge.danger {
+    background: #ffeeee;
+    color: #d32f2f;
+  }
+  
+  /* Items de médicaments et ventes */
+  .medicine-item, .sale-item {
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    background: #f8f9fa;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .medicine-item.warning {
+    background: #fff4e6;
+    border-left: 4px solid #ff9966;
+  }
+  
+  .medicine-info, .sale-info {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .medicine-name, .sale-medicine {
+    font-weight: 600;
+    color: #2c3e50;
+  }
+  
+  .medicine-category, .sale-date {
+    font-size: 12px;
+    color: #7f8c8d;
+  }
+  
+  .medicine-stock, .sale-details {
+    text-align: right;
+  }
+  
+  .stock-quantity {
+    font-weight: 700;
+    color: #ff9966;
+    font-size: 18px;
+  }
+  
+  .stock-label {
+    font-size: 12px;
+    color: #7f8c8d;
+    display: block;
+  }
+  
+  .sale-quantity {
+    font-size: 14px;
+    color: #7f8c8d;
+  }
+  
+  .sale-amount {
+    font-weight: 600;
+    color: #2c3e50;
+    display: block;
+  }
+  
+  /* Statistiques détaillées */
+  .stats-details {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .stat-detail {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #f1f2f6;
+  }
+  
+  .stat-detail:last-child {
+    border-bottom: none;
+  }
+  
+  .stat-label {
+    color: #7f8c8d;
+  }
+  
+  .stat-value {
+    font-weight: 600;
+    color: #2c3e50;
+  }
+  
+  .stat-value.danger {
+    color: #d32f2f;
+  }
+  
+  /* États vides */
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #95a5a6;
+  }
+  
+  /* Chargement */
+  .loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.9);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  }
+  
+  .spinner {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #6a11cb;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+  }
+  
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .charts-section {
+      grid-template-columns: 1fr;
+    }
+    
+    .details-section {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .dashboard-header {
+      flex-direction: column;
+      text-align: center;
+    }
+    
+    .header-actions {
+      flex-direction: column;
+    }
+    
+    .stats-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .stat-card {
+      flex-direction: column;
+      text-align: center;
+    }
+    
+    .view {
+      width: 100%;
+      height: 300px;
+    }
+  }
